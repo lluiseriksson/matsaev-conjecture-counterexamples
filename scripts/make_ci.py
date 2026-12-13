@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: pip install numpy scipy mpmath python-flint pytest
       - name: AST audit (0,0,0)
@@ -37,8 +37,8 @@ jobs:
         include:
 MATRIX
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: pip install python-flint
       - name: Layer (a) Arb replay ${{ matrix.cert }} part ${{ matrix.part }}
@@ -46,7 +46,7 @@ MATRIX
   lean:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Lean 4.36.0
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
@@ -65,13 +65,12 @@ MATRIX
   paper:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: sudo apt-get update && sudo apt-get install -y texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
       - name: Layer (e) build paper, zero warnings and zero bad boxes
         run: |
           cd paper
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex > /dev/null
-          pdflatex -interaction=nonstopmode -halt-on-error main.tex > /dev/null
+          for i in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error main.tex > /dev/null; done
           if grep -qE "Warning|Overfull|Underfull" main.log; then grep -E "Warning|Overfull|Underfull" main.log; exit 1; fi
       - name: No dashes in the paper source
         run: |
