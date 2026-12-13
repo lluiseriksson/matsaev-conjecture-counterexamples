@@ -1,0 +1,220 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[Matsaev's conjecture fails on a continuum of exponents]{Matsaev's conjecture for contractions on $L^p$ fails for $p=3$ and for every $p$ in $[11/5,\,19/5]$}
+\author{Lluis Eriksson}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Matsaev's conjecture asserts that for $1<p<\infty$, every contraction $T$ on an $L^p$ space and every polynomial $P$ satisfy $\norm{P(T)}\le\norm{P(S)}$, where $S$ is the right shift on $\ell^p(\Z_+)$. For $p=2$ this is von Neumann's inequality, and the only counterexample known to us is Drury's for $p=4$. We prove that the conjecture fails for $p=3$, with an explicit real $2\times 2$ contraction $T$ of $\ell^3_2$ and $P(z)=1-\tfrac52 z-\tfrac52 z^2$: one has $\norm{P(T)}_{3}^{3}>113.8$ while $\norm{P(S)}_{3}^{3}\le 112$. Every step of this proof is verified in exact rational arithmetic. We then prove that the conjecture fails for every exponent $p\in[11/5,\,19/5]$ and, by duality, for every $p\in[19/14,\,11/6]$. The upper bounds for the shift come from a certificate principle: a two step Bellman potential $\Phi$ with $\abs{a_0x+a_1y+a_2z}^p\le K\abs{x}^p+\Phi(x,y)-\Phi(y,z)$ on $\R^3$ telescopes to $\norm{P(S)}_p^p\le K$. Continuity in $p$ is handled by the Riesz-Thorin log convexity of $p\mapsto\norm{P(S)}_p$ and by ball arithmetic. Nonrigorous numerics suggest that the conjecture fails for every $p\ne 2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $1\le p\le\infty$ and let $S$ denote the right shift on $\ell^p(\Z_+)$. For a polynomial $P(z)=\sum_k a_kz^k$, the operator $P(S)$ is convolution by the coefficient sequence $a=(a_k)$. Matsaev's conjecture, popularised by Peller \cite{Peller}, asks whether
+\begin{equation}\label{eq:matsaev}
+\norm{P(T)}_{L^p\to L^p}\le\norm{P(S)}_{\ell^p\to\ell^p}
+\end{equation}
+for every contraction $T$ of every space $L^p(\Omega,\mu)$ and every polynomial $P$. For $p=2$, \eqref{eq:matsaev} is von Neumann's inequality, since $\norm{P(S)}_{\ell^2}=\sup_{\abs{z}\le1}\abs{P(z)}$ \cite{vonNeumann}. For positive contractions, \eqref{eq:matsaev} holds for all $p$, because positive contractions of $L^p$ admit isometric dilations by the Akcoglu-Sucheston theorem \cite{AkcogluSucheston}. In 2011 Drury \cite{Drury} gave a counterexample for $p=4$. For $p\in\{1,\infty\}$ the inequality is trivial, and we are not aware of a published counterexample for any exponent other than $p=4$. The noncommutative variant was studied by Arhancet \cite{Arhancet1} and the multivariate variant by Ray \cite{Ray}.
+
+Our main results are as follows.
+
+\begin{theorem}\label{thm:p3}
+Let
+\[
+T=\begin{pmatrix} \tfrac{49431}{200000} & \tfrac{860779}{1000000}\\[2pt] -\tfrac{974127}{1000000} & \tfrac{14251}{125000}\end{pmatrix},\qquad P(z)=1-\tfrac52 z-\tfrac52 z^2 .
+\]
+Then $T$ is a contraction of $\ell^3_2$ (real or complex), and
+\[
+\norm{P(T)}_{\ell^3_2\to\ell^3_2}^3\ \ge\ 113.819\ >\ 112\ \ge\ \norm{P(S)}_{\ell^3(\Z_+)\to\ell^3(\Z_+)}^3 .
+\]
+In particular Matsaev's conjecture fails for $p=3$, and, taking transposes, for $p=3/2$.
+\end{theorem}
+
+\begin{theorem}\label{thm:interval}
+For every $p\in[11/5,\,19/5]$ there are a real $2\times 2$ contraction $T_p$ of $\ell^p_2$ and a quadratic polynomial $P_p$ with $\norm{P_p(T_p)}_{\ell^p_2}>\norm{P_p(S)}_{\ell^p(\Z_+)}$. The pairs $(T_p,P_p)$ can be chosen piecewise constant in $p$, from the eight explicit rational pairs of Table~\ref{tab:intervals}. Consequently Matsaev's conjecture fails for every $p\in[19/14,\,11/6]\cup[11/5,\,19/5]$.
+\end{theorem}
+
+The difficulty in disproving \eqref{eq:matsaev} lies in the right hand side: for $p\ne2$ there is no formula for the norm of a convolution operator on $\ell^p$, and lower bounds (test vectors, cyclic truncations) are easy while upper bounds are not. Our main tool is a certificate principle (Proposition~\ref{prop:certificate}) which turns an upper bound for $\norm{P(S)}_p$ into a pointwise inequality in three real variables. For quadratic $P$ we find the potential by linear programming and verify the pointwise inequality rigorously by branch and bound, in exact rational arithmetic for $p=3$ and in ball arithmetic for the remaining exponents.
+
+\begin{remark}
+Numerically the best ratio $\norm{P(T)}_p/\norm{P(S)}_p$ over real $2\times2$ contractions and quadratic $P$ is about $1.025$ at $p=3$, about $1.010$ at $p=6$, about $1.0035$ at $p=10$, and near $p=2$ the values are consistent with a growth like $1+c\sqrt{p-2}$, $c\approx 0.033$ (Section~\ref{sec:numerics}). We conjecture that \eqref{eq:matsaev} fails for every $p\in(1,\infty)\setminus\{2\}$.
+\end{remark}
+
+\section{Reductions}
+
+Throughout, $\ell^p_2$ denotes $\R^2$ or $\C^2$ with the norm $\norm{v}_p=(\abs{v_1}^p+\abs{v_2}^p)^{1/p}$; it is the space $L^p$ of the two point space with counting measure, so a contraction of $\ell^p_2$ is a legitimate test operator for \eqref{eq:matsaev}.
+
+\begin{lemma}[real and complex norms]\label{lem:mz}
+Let $R$ be a real linear operator between real $L^p$ spaces, $1\le p<\infty$, and let $R_{\C}$ be its complexification. Then $\norm{R_{\C}}=\norm{R}$.
+\end{lemma}
+
+\begin{proof}
+For $\alpha\in\C$ one has $\abs{\alpha}^p=\gamma_p\int_0^{2\pi}\abs{\operatorname{Re}(e^{i\theta}\alpha)}^p\,d\theta$ with $\gamma_p^{-1}=\int_0^{2\pi}\abs{\cos\theta}^pd\theta$. Applying this pointwise to $R_{\C}(f+ig)=Rf+iRg$ and using $\operatorname{Re}(e^{i\theta}(Rf+iRg))=R(\cos\theta f-\sin\theta g)$ gives
+$\norm{R_{\C}(f+ig)}_p^p=\gamma_p\int_0^{2\pi}\norm{R(\cos\theta f-\sin\theta g)}_p^p\,d\theta\le\norm{R}^p\norm{f+ig}_p^p$. This is the Marcinkiewicz-Zygmund argument \cite{MZ}.
+\end{proof}
+
+By Lemma~\ref{lem:mz} all norms below may be computed over $\R$: the matrices $T$, $P(T)$ and the convolution operators have real entries.
+
+\begin{lemma}[shift and convolution]\label{lem:shift}
+Let $a=(a_0,a_1,a_2)$ and let $C_a$ be convolution by $a$ on $\ell^p(\Z)$, $1<p<\infty$. Then $\norm{P(S)}_{\ell^p(\Z_+)}\le\norm{C_a}_{\ell^p(\Z)}$ and $\norm{C_a}_{\ell^p(\Z)}=\norm{C_a}_{\ell^{p'}(\Z)}$, where $1/p+1/p'=1$.
+\end{lemma}
+
+\begin{proof}
+Extending sequences on $\Z_+$ by zero is an isometry $J$ with $C_aJ=JP(S)$, which gives the first claim. The adjoint of $C_a$ on $\ell^p(\Z)$ is $C_{a^\ast}$ acting on $\ell^{p'}(\Z)$, where $a^\ast_k=a_{-k}$. With the reflection $(Rf)_n=f_{-n}$, an isometry of every $\ell^q(\Z)$, one checks $RC_aR=C_{a^\ast}$. Hence $\norm{C_a}_{p}=\norm{C_{a^\ast}}_{p'}=\norm{C_a}_{p'}$.
+\end{proof}
+
+\begin{lemma}[log convexity]\label{lem:rt}
+For a fixed finitely supported $a$, the function $1/p\mapsto\log\norm{C_a}_{\ell^p(\Z;\C)}$ is convex on $[0,1]$. In particular $\norm{C_a}_{p}\le\max(\norm{C_a}_{p_0},\norm{C_a}_{p_1})$ for $p$ between $p_0$ and $p_1$.
+\end{lemma}
+
+\begin{proof}
+This is the Riesz-Thorin theorem applied to the single operator $C_a$.
+\end{proof}
+
+\begin{proposition}[certificate principle]\label{prop:certificate}
+Let $1\le p<\infty$, $a\in\R^3$, $K\ge0$, and let $\Phi:\R^2\to\R$ satisfy $\Phi(0,0)=0$ and
+\begin{equation}\label{eq:cert}
+G(x,y,z):=\abs{a_0x+a_1y+a_2z}^p-K\abs{x}^p-\Phi(x,y)+\Phi(y,z)\le 0\qquad(x,y,z\in\R).
+\end{equation}
+Then $\norm{C_a}_{\ell^p(\Z)}\le K^{1/p}$ for real and for complex scalars, hence $\norm{P(S)}_{\ell^p(\Z_+)}\le K^{1/p}$.
+\end{proposition}
+
+\begin{proof}
+Let $f$ be a real sequence supported in $\{1,\dots,N\}$. We sum \eqref{eq:cert} at the points $(x,y,z)=(f_n,f_{n-1},f_{n-2})$ over $n=1,\dots,N+2$. The potential terms then telescope to
+\[
+\Phi(f_{N+2},f_{N+1})-\Phi(f_0,f_{-1})=\Phi(0,0)-\Phi(0,0)=0,
+\]
+so $\norm{C_af}_p^p\le K\norm{f}_p^p$. Finitely supported sequences are dense, and Lemmas~\ref{lem:mz} and \ref{lem:shift} conclude.
+\end{proof}
+
+The telescoping identity and the summation step are formalised in Lean (Section~\ref{sec:verification}).
+
+We use potentials of the form
+\begin{equation}\label{eq:phi}
+\Phi(x,y)=(\abs{x}+\abs{y})^p\,\varphi(s),\qquad s=\operatorname{sgn}(x)\,\frac{y}{\abs{x}+\abs{y}}\in[-1,1],
+\end{equation}
+with $s=1$ when $x=0$, where $\varphi$ is continuous and piecewise linear on the uniform grid $s_k=-1+2k/m$, with rational values and $\varphi(-1)=\varphi(1)$. Then $\Phi$ is even, continuous, positively homogeneous of degree $p$, and $\Phi(0,0)=0$. Since $G$ is even and positively homogeneous of degree $p$, \eqref{eq:cert} holds on $\R^3$ as soon as it holds on the three faces $\{x=1\}$, $\{y=1\}$, $\{z=1\}$ of the cube $[-1,1]^3$.
+
+\section{The exponent \texorpdfstring{$p=3$}{p=3}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:p3}]
+\emph{Contraction.} For $v=(1,s)$ and $v=(s,1)$ with $s\in[-1,1]$ we must show $\abs{t_{11}v_1+t_{12}v_2}^3+\abs{t_{21}v_1+t_{22}v_2}^3\le\abs{v_1}^3+\abs{v_2}^3$. Splitting $[-1,1]$ at the zeros of the three linear forms involved, each side is a cubic polynomial in $s$ on every piece, and the difference is shown to be nonpositive by exact Bernstein expansion with bisection (21 pieces in total). By Lemma~\ref{lem:mz} the complex norm is also at most $1$.
+
+\emph{Lower bound.} With $v=(\tfrac{184101}{250000},\tfrac{338271}{500000})$ an exact computation gives
+\[
+\frac{\norm{P(T)v}_3^3}{\norm{v}_3^3}=\frac{5977658750197994831031431310243468056800776740037619}{52518856806479952000000000000000000000000000000000}=113.8192\ldots
+\]
+
+\emph{Upper bound.} We take $K=112$ and a potential \eqref{eq:phi} with $m=100$ whose node values are rationals with denominator $10^6$ (file \path{certs/p3_certificate.json}). Inequality \eqref{eq:cert} is verified on the cube faces by branch and bound in exact rational arithmetic. On a box on which each coordinate has constant sign, the linear form $a\cdot v$ attains its extreme values at vertices, $\abs{x}^3$ is bounded below by its value at the vertex closest to the origin, $s$ is monotone in each variable so its range is spanned by its vertex values, and the range of $\varphi$ on an interval is spanned by its endpoint values and the grid values inside. These enclosures give an upper bound for $G$ on the box. Starting from the twelve boxes obtained by fixing one coordinate to $1$ and the signs of the two others, and bisecting the longest edge, all $354\,242$ final boxes satisfy the bound $\le 0$, with maximal depth $22$. Proposition~\ref{prop:certificate} gives $\norm{P(S)}_3^3\le 112$.
+
+\emph{Duality.} The transpose $T^{\mathsf t}$ is a contraction of $\ell^{3/2}_2$ and $\norm{P(T^{\mathsf t})}_{3/2}=\norm{P(T)^{\mathsf t}}_{3/2}=\norm{P(T)}_3$, while Lemma~\ref{lem:shift} gives $\norm{P(S)}_{\ell^{3/2}(\Z_+)}\le\norm{C_a}_{\ell^{3/2}(\Z)}=\norm{C_a}_{\ell^{3}(\Z)}\le 112^{1/3}$.
+\end{proof}
+
+The numerical value of the shift norm is $\norm{P(S)}_3\approx 4.795$ (a cyclic power method gives $4.7940$ from below; the linear programme gives $4.7958$), while $\norm{P(T)}_3\ge 4.84624$ and $112^{1/3}=4.82028\ldots$ The certified violation ratio is therefore at least $1.0053$.
+
+\section{A continuum of exponents}
+
+For an interval $I=[p_l,p_h]$ a certificate consists of rationals $a=(1,a_1,a_2)$, a rational $2\times2$ matrix $T$, a rational vector $v$, a rational $B$, rationals $K_l\le B^{p_l}$ and $K_h\le B^{p_h}$, and two potentials $\varphi_l,\varphi_h$ such that
+\begin{enumerate}
+\item $\norm{T}_{\ell^p_2}\le 1$ for every $p\in I$;
+\item $\norm{P(T)v}_p>B\norm{v}_p$ for every $p\in I$;
+\item \eqref{eq:cert} holds with $(p_l,K_l,\varphi_l)$ and with $(p_h,K_h,\varphi_h)$.
+\end{enumerate}
+By Proposition~\ref{prop:certificate} and Lemma~\ref{lem:rt}, (3) gives $\norm{P(S)}_p\le\max(K_l^{1/p_l},K_h^{1/p_h})\le B$ for all $p\in I$, and with (1) and (2) we get a counterexample to \eqref{eq:matsaev} at every $p\in I$.
+
+Conditions (1) and (2) are verified by branch and bound in the pair $(s,p)$, respectively in $p$, using that $t\mapsto t^p$ is monotone in $t\ge0$ and that $p\mapsto t^p$ is monotone for fixed $t\ge0$, so enclosures are obtained from the corners of each box; all evaluations of $t^p$ with rational $t$ and $p$ are done in Arb ball arithmetic \cite{Arb} at 96 bits. Condition (3) is verified exactly as in the case $p=3$, with Arb enclosures of $t^{p}$. The data are listed in Table~\ref{tab:intervals}; the potentials are in the files \path{certs/interval_*.json}.
+
+\begin{table}[ht]
+\centering
+\input{intervals_table.tex}
+\caption{Certified intervals for Theorem~\ref{thm:interval}. For each interval $I$ the polynomial is $P(z)=1+a_1z+a_2z^2$; $B$ separates the certified lower bound for $\norm{P(T)}_p$ from the certified upper bound for $\norm{P(S)}_p$ on all of $I$. The last columns give the number of boxes in the three branch and bound verifications.}
+\label{tab:intervals}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+The eight intervals of Table~\ref{tab:intervals} cover $[11/5,\,19/5]$ and each carries a verified certificate. The dual range follows from Lemma~\ref{lem:shift} as in the proof of Theorem~\ref{thm:p3}.
+\end{proof}
+
+Explicitly, for every interval $I=[p_l,p_h]$ of Table~\ref{tab:intervals} the verified chain of inequalities is
+\[
+\norm{P(S)}_p\le\max\bigl(K_l^{1/p_l},K_h^{1/p_h}\bigr)\le B<\frac{\norm{P(T)v}_p}{\norm{v}_p}\le\norm{P(T)}_p\qquad(p\in I),
+\]
+with $K_l\le B^{p_l}$ and $K_h\le B^{p_h}$ checked in ball arithmetic, the strict inequality checked on all of $I$, and $\norm{T}_p\le1$ on all of $I$. The matrices $T$ and the vectors $v$ are listed exactly in Table~\ref{tab:data} of the appendix.
+
+\begin{remark}
+The same pipeline produced numerical counterexamples up to $p=10$ (Section~\ref{sec:numerics}), but above $p=19/5$ the rigorous certificates were not completed within our computational budget: either the linear programme for $\varphi$ on a uniform grid with $m=100$ did not reach a positive slack, or the branch and bound did not finish. We claim nothing beyond $[11/5,\,19/5]$ and $p=3$, apart from the dual exponents.
+\end{remark}
+
+\section{Numerical landscape}\label{sec:numerics}
+
+We estimated $\norm{P(S)}_p$ from above by the linear programme behind \eqref{eq:cert} (on a sample of $1.6\cdot10^5$ points, which is not rigorous but agrees with cyclic lower bounds to three or four digits) and maximised $\norm{P(T)}_p/\norm{P(S)}_p$ over real $2\times 2$ contractions $T$ and $P(z)=1+bz+cz^2$. Typical values are
+\[
+\begin{array}{c|ccccccc}
+p & 2.1 & 2.25 & 2.5 & 3 & 4 & 6 & 10\\\hline
+\text{ratio} & 1.0106 & 1.0183 & 1.0233 & 1.0246 & 1.0204 & 1.0101 & 1.0035
+\end{array}
+\]
+The values near $p=2$ are consistent with a growth $1+c\sqrt{p-2}$, which suggests that the violation is produced by a singular perturbation of an $\ell^2$ extremal configuration. In all optimised examples $T$ is close to a scaled rotation and the polynomial has two real zeros of opposite signs. We were unable to find violations with $P$ of degree one, as expected from $\norm{P(S)}_p=\abs{a_0}+\abs{a_1}$ for linear $P$.
+
+\begin{conjecture}
+Matsaev's conjecture fails for every $p\in(1,\infty)\setminus\{2\}$; already real $2\times2$ contractions and quadratic polynomials suffice.
+\end{conjecture}
+
+\section{Verification}\label{sec:verification}
+
+The accompanying repository contains five independent layers.
+(a) \path{verify/verify_zero_float.py} proves Theorem~\ref{thm:p3} in exact rational arithmetic; an AST audit certifies that the file contains no floating point literal, no true division operator and no power operator. \path{verify/verify_intervals_arb.py} replays every certificate of Table~\ref{tab:intervals} with exact rationals and Arb balls.
+(b) \path{verify/hp_check.py} recomputes all norms at fifty digits with \texttt{mpmath}, brackets each shift norm between a cyclic lower bound and the certified upper bound, and samples the pointwise inequalities.
+(c) A \texttt{pytest} suite run with warnings as errors, including adversarial negative controls: a constant $K$ below the true value is refuted by an explicit sequence, a dilated $T$ fails the contraction test, a tampered potential violates \eqref{eq:cert}, and the classical cases ($p=2$, nonnegative coefficients) show no violation.
+(d) A Lean~4 file using only the core library proves the telescoping lemma, the summation step of Proposition~\ref{prop:certificate} for integer data, and the exact integer inequality behind the lower bound of Theorem~\ref{thm:p3}; it uses no \texttt{sorry} and depends only on the axioms \texttt{propext} and \texttt{Quot.sound}.
+(e) This paper.
+The analytic inputs (Lemmas~\ref{lem:mz}, \ref{lem:shift}, \ref{lem:rt}) are classical and are not formalised.
+
+\appendix
+\section{Exact data of the interval certificates}
+
+\begin{table}[ht]
+\centering
+\input{intervals_data.tex}
+\caption{The rational matrices $T$ and test vectors $v$ of Table~\ref{tab:intervals}; all entries are exact terminating decimals.}
+\label{tab:data}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{AkcogluSucheston} M.~A.~Akcoglu and L.~Sucheston, Dilations of positive contractions on $L_p$ spaces, \emph{Canad. Math. Bull.} \textbf{20} (1977), 285-292.
+\bibitem{Arhancet1} C.~Arhancet, On Matsaev's conjecture for contractions on noncommutative $L^p$-spaces, \emph{J. Operator Theory} \textbf{69} (2013), 387-421.
+\bibitem{Ray} S.~K.~Ray, On multivariate Matsaev's conjecture, preprint, \path{arXiv:1703.00733}.
+\bibitem{Drury} S.~W.~Drury, A counterexample to a conjecture of Matsaev, \emph{Linear Algebra Appl.} \textbf{435} (2011), 323-329, \path{doi:10.1016/j.laa.2011.01.022}.
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary precision midpoint radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281-1292.
+\bibitem{MZ} J.~Marcinkiewicz and A.~Zygmund, Quelques in\'egalit\'es pour les op\'erations lin\'eaires, \emph{Fund. Math.} \textbf{32} (1939), 115-121.
+\bibitem{Peller} V.~V.~Peller, Estimates of functions of power bounded operators on Hilbert spaces, \emph{J. Operator Theory} \textbf{7} (1982), 341-372.
+\bibitem{vonNeumann} J.~von Neumann, Eine Spektraltheorie f\"ur allgemeine Operatoren eines unit\"aren Raumes, \emph{Math. Nachr.} \textbf{4} (1951), 258-281.
+\end{thebibliography}
+
+\end{document}
