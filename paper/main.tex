@@ -22,14 +22,14 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\abs}[1]{\lvert #1\rvert}
 
-\title[Matsaev's conjecture fails on a continuum of exponents]{Matsaev's conjecture for contractions on $L^p$ fails for $p=3$ and for every $p$ in $[11/5,\,19/5]$}
+\title[Matsaev's conjecture fails on a continuum of exponents]{Matsaev's conjecture for contractions on $L^p$ fails for $p=3$ and for every $p$ in $[11/5,\,41/10]$}
 \author{Lluis Eriksson}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Matsaev's conjecture asserts that for $1<p<\infty$, every contraction $T$ on an $L^p$ space and every polynomial $P$ satisfy $\norm{P(T)}\le\norm{P(S)}$, where $S$ is the right shift on $\ell^p(\Z_+)$. For $p=2$ this is von Neumann's inequality, and the only counterexample known to us is Drury's for $p=4$. We prove that the conjecture fails for $p=3$, with an explicit real $2\times 2$ contraction $T$ of $\ell^3_2$ and $P(z)=1-\tfrac52 z-\tfrac52 z^2$: one has $\norm{P(T)}_{3}^{3}>113.8$ while $\norm{P(S)}_{3}^{3}\le 112$. Every step of this proof is verified in exact rational arithmetic. We then prove that the conjecture fails for every exponent $p\in[11/5,\,19/5]$ and, by duality, for every $p\in[19/14,\,11/6]$. The upper bounds for the shift come from a certificate principle: a two step Bellman potential $\Phi$ with $\abs{a_0x+a_1y+a_2z}^p\le K\abs{x}^p+\Phi(x,y)-\Phi(y,z)$ on $\R^3$ telescopes to $\norm{P(S)}_p^p\le K$. Continuity in $p$ is handled by the Riesz-Thorin log convexity of $p\mapsto\norm{P(S)}_p$ and by ball arithmetic. Nonrigorous numerics suggest that the conjecture fails for every $p\ne 2$.
+Matsaev's conjecture asserts that for $1<p<\infty$, every contraction $T$ on an $L^p$ space and every polynomial $P$ satisfy $\norm{P(T)}\le\norm{P(S)}$, where $S$ is the right shift on $\ell^p(\Z_+)$. For $p=2$ this is von Neumann's inequality, and the only counterexample known to us is Drury's for $p=4$. We prove that the conjecture fails for $p=3$, with an explicit real $2\times 2$ contraction $T$ of $\ell^3_2$ and $P(z)=1-\tfrac52 z-\tfrac52 z^2$: one has $\norm{P(T)}_{3}^{3}>113.8$ while $\norm{P(S)}_{3}^{3}\le 112$. Every step of this proof is verified in exact rational arithmetic. We then prove that the conjecture fails for every exponent $p\in[11/5,\,41/10]$ and, by duality, for every $p\in[41/31,\,11/6]$. The upper bounds for the shift come from a certificate principle: a two step Bellman potential $\Phi$ with $\abs{a_0x+a_1y+a_2z}^p\le K\abs{x}^p+\Phi(x,y)-\Phi(y,z)$ on $\R^3$ telescopes to $\norm{P(S)}_p^p\le K$. Continuity in $p$ is handled by the Riesz-Thorin log convexity of $p\mapsto\norm{P(S)}_p$ and by ball arithmetic. Nonrigorous numerics suggest that the conjecture fails for every $p\ne 2$.
 \end{abstract}
 
 \maketitle
@@ -57,8 +57,10 @@ In particular Matsaev's conjecture fails for $p=3$, and, taking transposes, for 
 \end{theorem}
 
 \begin{theorem}\label{thm:interval}
-For every $p\in[11/5,\,19/5]$ there are a real $2\times 2$ contraction $T_p$ of $\ell^p_2$ and a quadratic polynomial $P_p$ with $\norm{P_p(T_p)}_{\ell^p_2}>\norm{P_p(S)}_{\ell^p(\Z_+)}$. The pairs $(T_p,P_p)$ can be chosen piecewise constant in $p$, from the eight explicit rational pairs of Table~\ref{tab:intervals}. Consequently Matsaev's conjecture fails for every $p\in[19/14,\,11/6]\cup[11/5,\,19/5]$.
+For every $p\in[11/5,\,41/10]$ there are a real $2\times 2$ contraction $T_p$ of $\ell^p_2$ and a quadratic polynomial $P_p$ with $\norm{P_p(T_p)}_{\ell^p_2}>\norm{P_p(S)}_{\ell^p(\Z_+)}$. The pairs $(T_p,P_p)$ can be chosen piecewise constant in $p$, from the nine explicit rational pairs of Table~\ref{tab:intervals}. Consequently Matsaev's conjecture fails for every $p\in[41/31,\,11/6]\cup[11/5,\,41/10]$.
 \end{theorem}
+
+The exponent $p=4$ lies in the interval $[19/5,\,41/10]$ of Table~\ref{tab:intervals}, so Theorem~\ref{thm:interval} also gives an independent certified proof of Drury's result \cite{Drury}.
 
 The difficulty in disproving \eqref{eq:matsaev} lies in the right hand side: for $p\ne2$ there is no formula for the norm of a convolution operator on $\ell^p$, and lower bounds (test vectors, cyclic truncations) are easy while upper bounds are not. Our main tool is a certificate principle (Proposition~\ref{prop:certificate}) which turns an upper bound for $\norm{P(S)}_p$ into a pointwise inequality in three real variables. For quadratic $P$ we find the potential by linear programming and verify the pointwise inequality rigorously by branch and bound, in exact rational arithmetic for $p=3$ and in ball arithmetic for the remaining exponents.
 
@@ -158,7 +160,7 @@ Conditions (1) and (2) are verified by branch and bound in the pair $(s,p)$, res
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:interval}]
-The eight intervals of Table~\ref{tab:intervals} cover $[11/5,\,19/5]$ and each carries a verified certificate. The dual range follows from Lemma~\ref{lem:shift} as in the proof of Theorem~\ref{thm:p3}.
+The nine intervals of Table~\ref{tab:intervals} cover $[11/5,\,41/10]$ and each carries a verified certificate. The dual range follows from Lemma~\ref{lem:shift} as in the proof of Theorem~\ref{thm:p3}.
 \end{proof}
 
 Explicitly, for every interval $I=[p_l,p_h]$ of Table~\ref{tab:intervals} the verified chain of inequalities is
@@ -168,7 +170,7 @@ Explicitly, for every interval $I=[p_l,p_h]$ of Table~\ref{tab:intervals} the ve
 with $K_l\le B^{p_l}$ and $K_h\le B^{p_h}$ checked in ball arithmetic, the strict inequality checked on all of $I$, and $\norm{T}_p\le1$ on all of $I$. The matrices $T$ and the vectors $v$ are listed exactly in Table~\ref{tab:data} of the appendix.
 
 \begin{remark}
-The same pipeline produced numerical counterexamples up to $p=10$ (Section~\ref{sec:numerics}), but above $p=19/5$ the rigorous certificates were not completed within our computational budget: either the linear programme for $\varphi$ on a uniform grid with $m=100$ did not reach a positive slack, or the branch and bound did not finish. We claim nothing beyond $[11/5,\,19/5]$ and $p=3$, apart from the dual exponents.
+The same pipeline produced numerical counterexamples up to $p=10$ (Section~\ref{sec:numerics}), but above $p=41/10$ the rigorous certificates were not completed within our computational budget: either the linear programme for $\varphi$ on a uniform grid with $m=100$ did not reach a positive slack, or the branch and bound did not finish. We claim nothing beyond $[11/5,\,41/10]$ and $p=3$, apart from the dual exponents.
 \end{remark}
 
 \section{Numerical landscape}\label{sec:numerics}

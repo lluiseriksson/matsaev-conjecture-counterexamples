@@ -41,6 +41,9 @@ jobs:
           - {cert: interval_14_5_3, part: tl}
           - {cert: interval_14_5_3, part: l}
           - {cert: interval_14_5_3, part: h}
+          - {cert: interval_19_5_41_10, part: tl}
+          - {cert: interval_19_5_41_10, part: l}
+          - {cert: interval_19_5_41_10, part: h}
           - {cert: interval_23_10_49_20, part: tl}
           - {cert: interval_23_10_49_20, part: l}
           - {cert: interval_23_10_49_20, part: h}
